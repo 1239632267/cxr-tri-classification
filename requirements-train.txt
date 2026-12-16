@@ -1,0 +1,6 @@
+# 训练与全部实验依赖（Python 3.12）
+# GPU 用户请按 README 安装 CUDA 版 torch/torchvision：
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+-r requirements.txt
+torch==2.5.1
+torchvision==0.20.1

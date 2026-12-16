@@ -1,0 +1,51 @@
+# 本仓库只跟踪项目代码、依赖声明与最终交付文档。
+# 根目录其余内容（.venv*、.tmp、data、历史版本、其他项目等）一律忽略。
+/*
+!/.gitignore
+!/Makefile
+!/README.md
+!/requirements.txt
+!/requirements-train.txt
+!/cxr-tri/
+
+# 最终交付文档
+!/胸部X线三分类项目_进阶技术方案_v3.8.docx
+!/胸部X线三分类项目_进阶技术方案_v3.8.pdf
+!/胸部X线三分类项目_结题报告_v1.4.docx
+!/胸部X线三分类项目_结题报告_v1.4.pdf
+!/胸部X线三分类_项目总结_提交版_v1.4.docx
+!/胸部X线三分类_项目总结_提交版_v1.4.pdf
+!/胸部X线三分类_项目自检报告_v1.1.docx
+!/胸部X线三分类_项目自检报告_v1.1.pdf
+!/追加实验记录_v1.0.docx
+!/追加实验记录_v1.0.pdf
+!/Grad-CAM分辨率与特征层对照_320+denseblock3_v1.0.docx
+!/Grad-CAM分辨率与特征层对照_320+denseblock3_v1.0.pdf
+!/机制补充分析_Grad-CAM与删除曲线_v1.1.docx
+!/机制补充分析_Grad-CAM与删除曲线_v1.1.pdf
+!/输入消融与CAM对照表_v1.0.docx
+!/输入消融与CAM对照表_v1.0.pdf
+!/胸部X线三分类_来源异质性专项报告_v1.1.docx
+!/胸部X线三分类_来源异质性专项报告_v1.1.pdf
+!/审计整改记录_来源匹配与同样本对照_v1.0.docx
+!/审计整改记录_来源匹配与同样本对照_v1.0.pdf
+!/P6正式基线_结果与四项修正_v1.0.docx
+!/P6正式基线_结果与四项修正_v1.0.pdf
+!/P9集成正式评估_v1.0.docx
+!/P9集成正式评估_v1.0.pdf
+!/四周方案第5-6周执行记录_v1.0.docx
+!/四周方案第5-6周执行记录_v1.0.pdf
+!/校准、保形与遮挡机制实验_执行记录_v1.0.docx
+!/校准、保形与遮挡机制实验_执行记录_v1.0.pdf
+
+# cxr-tri 内产物与临时文件
+/cxr-tri/experiments/
+/cxr-tri/cache/
+/cxr-tri/.tmp/
+/cxr-tri/pip-*/
+/cxr-tri/manifests/*
+!/cxr-tri/manifests/orig_link.csv
+/cxr-tri/**/__pycache__/
+/cxr-tri/**/*.pyc
+/cxr-tri/**/*.pyo
+/cxr-tri/**/.pytest_cache/

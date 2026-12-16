@@ -1,0 +1,813 @@
+{
+ "version": "1.1",
+ "generated": "2026-12-16 12:43:47",
+ "summary": {
+  "total": 127,
+  "ok": 127,
+  "issues": 0,
+  "documents": 13,
+  "artifacts": 19,
+  "categories": [
+   {
+    "name": "交付物完整性",
+    "total": 45,
+    "ok": 45,
+    "issues": 0
+   },
+   {
+    "name": "样本与划分",
+    "total": 11,
+    "ok": 11,
+    "issues": 0
+   },
+   {
+    "name": "泄漏检查",
+    "total": 3,
+    "ok": 3,
+    "issues": 0
+   },
+   {
+    "name": "数字一致性",
+    "total": 50,
+    "ok": 50,
+    "issues": 0
+   },
+   {
+    "name": "文档一致性",
+    "total": 10,
+    "ok": 10,
+    "issues": 0
+   },
+   {
+    "name": "版式与图表",
+    "total": 8,
+    "ok": 8,
+    "issues": 0
+   }
+  ]
+ },
+ "checks": [
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 胸部X线三分类项目_进阶技术方案_v3.8.docx",
+   "ok": true,
+   "detail": "912006B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 胸部X线三分类项目_进阶技术方案_v3.8.pdf",
+   "ok": true,
+   "detail": "2644142B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 胸部X线三分类项目_结题报告_v1.4.docx",
+   "ok": true,
+   "detail": "864595B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 胸部X线三分类项目_结题报告_v1.4.pdf",
+   "ok": true,
+   "detail": "1225680B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 胸部X线三分类_项目总结_提交版_v1.4.docx",
+   "ok": true,
+   "detail": "46108B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 胸部X线三分类_项目总结_提交版_v1.4.pdf",
+   "ok": true,
+   "detail": "505470B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 P6正式基线_结果与四项修正_v1.0.docx",
+   "ok": true,
+   "detail": "43458B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 P6正式基线_结果与四项修正_v1.0.pdf",
+   "ok": true,
+   "detail": "481410B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 校准、保形与遮挡机制实验_执行记录_v1.0.docx",
+   "ok": true,
+   "detail": "43455B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 校准、保形与遮挡机制实验_执行记录_v1.0.pdf",
+   "ok": true,
+   "detail": "452797B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 机制补充分析_Grad-CAM与删除曲线_v1.1.docx",
+   "ok": true,
+   "detail": "39851B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 机制补充分析_Grad-CAM与删除曲线_v1.1.pdf",
+   "ok": true,
+   "detail": "232103B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 输入消融与CAM对照表_v1.0.docx",
+   "ok": true,
+   "detail": "40170B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 输入消融与CAM对照表_v1.0.pdf",
+   "ok": true,
+   "detail": "237306B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 P9集成正式评估_v1.0.docx",
+   "ok": true,
+   "detail": "38983B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 P9集成正式评估_v1.0.pdf",
+   "ok": true,
+   "detail": "159289B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 胸部X线三分类_来源异质性专项报告_v1.1.docx",
+   "ok": true,
+   "detail": "45236B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 胸部X线三分类_来源异质性专项报告_v1.1.pdf",
+   "ok": true,
+   "detail": "489343B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 审计整改记录_来源匹配与同样本对照_v1.0.docx",
+   "ok": true,
+   "detail": "40567B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 审计整改记录_来源匹配与同样本对照_v1.0.pdf",
+   "ok": true,
+   "detail": "345059B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 Grad-CAM分辨率与特征层对照_320+denseblock3_v1.0.docx",
+   "ok": true,
+   "detail": "38611B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 Grad-CAM分辨率与特征层对照_320+denseblock3_v1.0.pdf",
+   "ok": true,
+   "detail": "166811B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 追加实验记录_v1.0.docx",
+   "ok": true,
+   "detail": "40831B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 追加实验记录_v1.0.pdf",
+   "ok": true,
+   "detail": "155716B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "文档存在 四周方案第5-6周执行记录_v1.0.docx",
+   "ok": true,
+   "detail": "40837B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "PDF 存在 四周方案第5-6周执行记录_v1.0.pdf",
+   "ok": true,
+   "detail": "156685B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 p6_formal/summary.json",
+   "ok": true,
+   "detail": "3879B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 calib_conformal/test_eval.json",
+   "ok": true,
+   "detail": "1041B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 calib_conformal/report_S1S2.json",
+   "ok": true,
+   "detail": "944B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 calib_conformal/artifacts.json",
+   "ok": true,
+   "detail": "6746B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 mechanism/summary.json",
+   "ok": true,
+   "detail": "1072B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 robustness/conv20.json",
+   "ok": true,
+   "detail": "355B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 p9_ensemble/summary.json",
+   "ok": true,
+   "detail": "947B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 occl/summary.json",
+   "ok": true,
+   "detail": "1069B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 frozen_v2_results_norm/same_sample_summary.json",
+   "ok": true,
+   "detail": "11534B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 r320/probe_base160.json",
+   "ok": true,
+   "detail": "1035B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 r320/probe.json",
+   "ok": true,
+   "detail": "1063B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 p7/summary.json",
+   "ok": true,
+   "detail": "4208B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 p8/summary.json",
+   "ok": true,
+   "detail": "4815B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 p8/corruption.json",
+   "ok": true,
+   "detail": "5132B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 ssl/ssl_probe.json",
+   "ok": true,
+   "detail": "958B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 edl/report_e2e.json",
+   "ok": true,
+   "detail": "313B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 edl/report.json",
+   "ok": true,
+   "detail": "389B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 distill/report.json",
+   "ok": true,
+   "detail": "360B"
+  },
+  {
+   "category": "交付物完整性",
+   "name": "实验产物 source_strat.json",
+   "ok": true,
+   "detail": "1238B"
+  },
+  {
+   "category": "样本与划分",
+   "name": "清单 3,475（含 2 张隔离）",
+   "ok": true,
+   "detail": "3475"
+  },
+  {
+   "category": "样本与划分",
+   "name": "隔离 2 张",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "category": "样本与划分",
+   "name": "保留 3,473",
+   "ok": true,
+   "detail": "3473"
+  },
+  {
+   "category": "样本与划分",
+   "name": "dev 2,431",
+   "ok": true,
+   "detail": "2431"
+  },
+  {
+   "category": "样本与划分",
+   "name": "calib 522",
+   "ok": true,
+   "detail": "522"
+  },
+  {
+   "category": "样本与划分",
+   "name": "test 520",
+   "ok": true,
+   "detail": "520"
+  },
+  {
+   "category": "样本与划分",
+   "name": "三段之和",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "样本与划分",
+   "name": "保留类别计数 Normal",
+   "ok": true,
+   "detail": "1249 vs 1249"
+  },
+  {
+   "category": "样本与划分",
+   "name": "保留类别计数 Lung_Opacity",
+   "ok": true,
+   "detail": "1124 vs 1124"
+  },
+  {
+   "category": "样本与划分",
+   "name": "保留类别计数 Viral Pneumonia",
+   "ok": true,
+   "detail": "1100 vs 1100"
+  },
+  {
+   "category": "样本与划分",
+   "name": "dev 掩膜行 1,898",
+   "ok": true,
+   "detail": "1898"
+  },
+  {
+   "category": "泄漏检查",
+   "name": "跨集合 md5 交集",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "category": "泄漏检查",
+   "name": "跨集合 orig 交集",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "category": "泄漏检查",
+   "name": "路径唯一",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "数字一致性",
+   "name": "P6 三重复合并 OOF 均值 0.9845",
+   "ok": true,
+   "detail": "0.984527"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P6 折均值 0.9846 ± 0.0046",
+   "ok": true,
+   "detail": "0.9846 ± 0.0046"
+  },
+  {
+   "category": "数字一致性",
+   "name": "test macro-AUC 0.985119",
+   "ok": true,
+   "detail": "0.985119"
+  },
+  {
+   "category": "数字一致性",
+   "name": "test AUC CI [0.9771, 0.9919]",
+   "ok": true,
+   "detail": "[0.9771, 0.9919]"
+  },
+  {
+   "category": "数字一致性",
+   "name": "test accuracy 0.9154 / macro-F1 0.9173",
+   "ok": true,
+   "detail": "0.9154 / 0.9173"
+  },
+  {
+   "category": "数字一致性",
+   "name": "test Viral 召回 0.9758",
+   "ok": true,
+   "detail": "0.9758"
+  },
+  {
+   "category": "数字一致性",
+   "name": "test 混淆矩阵与 39 张互混",
+   "ok": true,
+   "detail": "[[167, 19, 1], [20, 148, 0], [4, 0, 161]]"
+  },
+  {
+   "category": "数字一致性",
+   "name": "test ECE 0.0368",
+   "ok": true,
+   "detail": "0.0368"
+  },
+  {
+   "category": "数字一致性",
+   "name": "保形覆盖 0.9058",
+   "ok": true,
+   "detail": "0.9058"
+  },
+  {
+   "category": "数字一致性",
+   "name": "保形平均集合 1.2231",
+   "ok": true,
+   "detail": "1.2231"
+  },
+  {
+   "category": "数字一致性",
+   "name": "保形空集 0.0692",
+   "ok": true,
+   "detail": "0.0692"
+  },
+  {
+   "category": "数字一致性",
+   "name": "test Normal 覆盖 0.861",
+   "ok": true,
+   "detail": "0.861"
+  },
+  {
+   "category": "数字一致性",
+   "name": "温度 0.853888",
+   "ok": true,
+   "detail": "0.853888"
+  },
+  {
+   "category": "数字一致性",
+   "name": "calib-B 样本外 ECE 0.0230",
+   "ok": true,
+   "detail": "0.023"
+  },
+  {
+   "category": "数字一致性",
+   "name": "calib-A 临时覆盖 0.9346 / 集合 1.2731",
+   "ok": true,
+   "detail": "0.9346"
+  },
+  {
+   "category": "数字一致性",
+   "name": "CAM 批量 n=1,898 / 肺内 0.298107 / 指向 0.270285",
+   "ok": true,
+   "detail": "n=1898, inside=0.298107"
+  },
+  {
+   "category": "数字一致性",
+   "name": "CAM 删除 0.682013 vs 随机 0.702306",
+   "ok": true,
+   "detail": "0.682013 / 0.702306"
+  },
+  {
+   "category": "数字一致性",
+   "name": "四臂 full 0.9845",
+   "ok": true,
+   "detail": "0.9845"
+  },
+  {
+   "category": "数字一致性",
+   "name": "四臂 lung 0.9808",
+   "ok": true,
+   "detail": "0.9808"
+  },
+  {
+   "category": "数字一致性",
+   "name": "四臂 border 0.9493",
+   "ok": true,
+   "detail": "0.9493"
+  },
+  {
+   "category": "数字一致性",
+   "name": "四臂 maskonly 0.9523",
+   "ok": true,
+   "detail": "0.9523"
+  },
+  {
+   "category": "数字一致性",
+   "name": "四臂 n=1,898",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "数字一致性",
+   "name": "推理期去边缘 0.8396 / 仅肺野 0.5653",
+   "ok": true,
+   "detail": "0.8396 / 0.5653"
+  },
+  {
+   "category": "数字一致性",
+   "name": "S4 control original 0.9829 / outside_only 0.8302",
+   "ok": true,
+   "detail": "{'original': {'macro_auc': 0.9829, 'macro_f1': 0.934}, 'lung_limited': {'macro_auc': 0.5817, 'macro_f1': 0.3291}, 'outside_only': {'macro_auc': 0.8302, 'macro_f1': 0.5976}}"
+  },
+  {
+   "category": "数字一致性",
+   "name": "S4 occl original 0.9842 / outside_only 0.9161",
+   "ok": true,
+   "detail": "{'original': {'macro_auc': 0.9842, 'macro_f1': 0.9315}, 'lung_limited': {'macro_auc': 0.9804, 'macro_f1': 0.9201}, 'outside_only': {'macro_auc': 0.9161, 'macro_f1': 0.7424}}"
+  },
+  {
+   "category": "数字一致性",
+   "name": "20 轮 OOF 0.9854 / 折均值 0.9857 ± 0.0028",
+   "ok": true,
+   "detail": "0.9854 / 0.9857 ± 0.0028"
+  },
+  {
+   "category": "数字一致性",
+   "name": "集成 0.987614",
+   "ok": true,
+   "detail": "0.987614"
+  },
+  {
+   "category": "数字一致性",
+   "name": "集成 CI 下界 0.9840",
+   "ok": true,
+   "detail": "[0.984, 0.9907]"
+  },
+  {
+   "category": "数字一致性",
+   "name": "集成配对 Δ +0.0031（CI −0.0023~+0.0086）",
+   "ok": true,
+   "detail": "{'delta': 0.0031, 'ci95': [-0.0023, 0.0086]}"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P7 四臂 OOF（single/abn/roi/full）",
+   "ok": true,
+   "detail": "single=0.984529; abn=0.98493; roi=0.982472; full=0.982863"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P7 三臂 ΔAUC 95% CI 均跨 0",
+   "ok": true,
+   "detail": "[-0.0013, 0.0022]; [-0.0056, 0.0011]; [-0.0048, 0.0014]"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P7 dev n=2431 / rep0 / 5 折 / 10 轮 / 掩膜 1,898",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "数字一致性",
+   "name": "P8 四臂 OOF（none/randaug/fact/mixstyle）",
+   "ok": true,
+   "detail": "none=0.984529; randaug=0.986522; fact=0.983974; mixstyle=0.983843"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P8 三臂 ΔAUC 95% CI 均跨 0",
+   "ok": true,
+   "detail": "[-0.0003, 0.0046]; [-0.0028, 0.0018]; [-0.0026, 0.0012]"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P8 corruption none clean 0.9362 / MRER 2.3591",
+   "ok": true,
+   "detail": "0.9362 / 2.3591"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P8 corruption randaug clean 0.9424 / MRER 1.6888",
+   "ok": true,
+   "detail": "0.9424 / 1.6888"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P8 corruption fact clean 0.9358 / MRER 2.4048",
+   "ok": true,
+   "detail": "0.9358 / 2.4048"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P8 corruption mixstyle clean 0.9362 / MRER 2.1779",
+   "ok": true,
+   "detail": "0.9362 / 2.1779"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P8 corruption none 最差 0.3719（gauss_0.10）",
+   "ok": true,
+   "detail": "gauss_0.10=0.3719"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P8 corruption randaug 最差 0.5956（gauss_0.10）",
+   "ok": true,
+   "detail": "gauss_0.10=0.5956"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P8 corruption fact 最差 0.3891（gauss_0.10）",
+   "ok": true,
+   "detail": "gauss_0.10=0.3891"
+  },
+  {
+   "category": "数字一致性",
+   "name": "P8 corruption mixstyle 最差 0.3427（gauss_0.10）",
+   "ok": true,
+   "detail": "gauss_0.10=0.3427"
+  },
+  {
+   "category": "数字一致性",
+   "name": "旧稳健性矩阵留档（clean 0.9868/0.9994，已作废）",
+   "ok": true,
+   "detail": "robustness/corruption.json + SUPERSEDED.md"
+  },
+  {
+   "category": "数字一致性",
+   "name": "自监督/随机/有监督 AUC 0.9647 / 0.9294 / 0.9656",
+   "ok": true,
+   "detail": "ssl_simclr=0.9647; random_init=0.9294; supervised_scratch=0.9656"
+  },
+  {
+   "category": "数字一致性",
+   "name": "EDL 端到端 AUC 0.9889 / acc 0.9399 / ECE 0.1222",
+   "ok": true,
+   "detail": "0.9889 / 0.9399 / 0.1222"
+  },
+  {
+   "category": "数字一致性",
+   "name": "EDL softmax ECE 0.0167",
+   "ok": true,
+   "detail": "0.016657048257865455"
+  },
+  {
+   "category": "数字一致性",
+   "name": "EDL 冻结教师探针 acc 0.8466 / ECE 0.2515",
+   "ok": true,
+   "detail": "0.8466 / 0.2515"
+  },
+  {
+   "category": "数字一致性",
+   "name": "蒸馏 0.9475 / 教师 0.9876 / ONNX 6,093,344B / 3.08ms",
+   "ok": true,
+   "detail": "0.9475 / 0.9876 / 6093344"
+  },
+  {
+   "category": "数字一致性",
+   "name": "来源 ECE rsna 0.0087 / kaggle 0.0405 / unknown 0.0248",
+   "ok": true,
+   "detail": "0.0087 / 0.0405 / 0.0248"
+  },
+  {
+   "category": "数字一致性",
+   "name": "rsna Normal/Opacity AUC 0.9603",
+   "ok": true,
+   "detail": "0.9603123082929006"
+  },
+  {
+   "category": "文档一致性",
+   "name": "旧数字清理 胸部X线三分类项目_结题报告_v1.4.docx",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "category": "文档一致性",
+   "name": "旧数字清理 胸部X线三分类项目_进阶技术方案_v3.8.docx",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "category": "文档一致性",
+   "name": "旧数字清理 胸部X线三分类_项目总结_提交版_v1.4.docx",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "category": "文档一致性",
+   "name": "关键新数字/口径在工作版本中 胸部X线三分类项目_结题报告_v1.4.docx",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "category": "文档一致性",
+   "name": "关键新数字/口径在工作版本中 胸部X线三分类项目_进阶技术方案_v3.8.docx",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "category": "文档一致性",
+   "name": "关键新数字/口径在工作版本中 胸部X线三分类_项目总结_提交版_v1.4.docx",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "category": "文档一致性",
+   "name": "报告保留 CAM 旧口径更正说明",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "文档一致性",
+   "name": "方案含作废说明与 v3.8 页脚",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "文档一致性",
+   "name": "Chowdhury DOI 在老版方案之外仍保留",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "文档一致性",
+   "name": "机制 v1.1 含 0.298 与更正说明",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "版式与图表",
+   "name": "表格宽度 ≤16.3cm（共 120 张表）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "category": "版式与图表",
+   "name": "报告 v1.4 嵌入 5 张图",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "category": "版式与图表",
+   "name": "方案 v3.8 嵌入 5 张图",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "category": "版式与图表",
+   "name": "图文件存在 fig_roc.png",
+   "ok": true,
+   "detail": "51889B"
+  },
+  {
+   "category": "版式与图表",
+   "name": "图文件存在 fig_confusion.png",
+   "ok": true,
+   "detail": "31598B"
+  },
+  {
+   "category": "版式与图表",
+   "name": "图文件存在 fig_cam.png",
+   "ok": true,
+   "detail": "499581B"
+  },
+  {
+   "category": "版式与图表",
+   "name": "图文件存在 fig_ablation.png",
+   "ok": true,
+   "detail": "139994B"
+  },
+  {
+   "category": "版式与图表",
+   "name": "图文件存在 fig_corruption_p8.png",
+   "ok": true,
+   "detail": "130704B"
+  }
+ ]
+}

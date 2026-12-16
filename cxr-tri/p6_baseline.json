@@ -1,0 +1,9 @@
+{
+  "fold0": {
+    "best_auc": 0.9828,
+    "last_auc": 0.9828
+  },
+  "seconds": 237.2,
+  "size": 160,
+  "epochs": 2
+}

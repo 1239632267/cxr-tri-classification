@@ -1,0 +1,65 @@
+{
+  "schema_version": "service-v1.0",
+  "generated_at": "2026-12-16T12:32:03",
+  "model": "MobileNetV3-Small 学生模型（fold0，蒸馏自 DenseNet121 rep0 五折教师）",
+  "onnx": "student_service.onnx",
+  "onnx_sha256": "0810ac6be0292a8072f7c62511d6dec7d8f7c822345293d938fee5b915f717cf",
+  "onnx_bytes": 6093692,
+  "cam_weights": "cam_weights.npy",
+  "labels": [
+    "Normal",
+    "Lung_Opacity",
+    "Viral_Pneumonia"
+  ],
+  "image_size": 160,
+  "alpha": 0.1,
+  "q": [
+    0.8378834654187415,
+    0.8342319473645614,
+    0.6540778544535284
+  ],
+  "q_source": "Mondrian APS，学生 fold0 在 calib_B（n=262，seed=2026）上校准",
+  "q_calibration": {
+    "split": "calib_A",
+    "n": 260,
+    "coverage": 0.9038,
+    "mean_set_size": 1.5692,
+    "frac_empty": 0.0038
+  },
+  "tau": 0.3756360061674774,
+  "tau_source": "abnormal mass = 1 - P(Normal)，在 calib_A 上取 sensitivity>=0.95 时 specificity 最大的阈值",
+  "tau_metrics": {
+    "fit_split": "calib_A",
+    "fit_sensitivity": 0.9518,
+    "fit_specificity": 0.5319,
+    "holdout_split": "calib_B",
+    "holdout_sensitivity": 0.9464,
+    "holdout_specificity": 0.5745
+  },
+  "samples": [
+    {
+      "file": "fixtures/sample_0_normal.jpg",
+      "name": "calib 样本 · Normal",
+      "label": 0,
+      "label_name": "Normal",
+      "singleton_set": true
+    },
+    {
+      "file": "fixtures/sample_1_lung_opacity.jpg",
+      "name": "calib 样本 · Lung_Opacity",
+      "label": 1,
+      "label_name": "Lung_Opacity",
+      "singleton_set": true
+    },
+    {
+      "file": "fixtures/sample_2_viral_pneumonia.jpg",
+      "name": "calib 样本 · Viral_Pneumonia",
+      "label": 2,
+      "label_name": "Viral_Pneumonia",
+      "singleton_set": true
+    }
+  ],
+  "expected": "expected.json",
+  "ensemble_variance": "unavailable_single_student",
+  "disclaimer": "仅用于科研与教学演示，不构成医学诊断；输出需由有资质的医生复核。"
+}

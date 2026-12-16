@@ -1,0 +1,54 @@
+{
+  "schema_version": "service-fixtures-v1.0",
+  "tol": 0.0002,
+  "items": [
+    {
+      "file": "fixtures/sample_0_normal.jpg",
+      "label": 0,
+      "probabilities": [
+        0.678624,
+        0.161821,
+        0.159555
+      ],
+      "prediction": "Normal",
+      "prediction_set": [
+        "Normal"
+      ],
+      "empty_set_fallback": false,
+      "decision": "negative",
+      "tau_decision": "negative"
+    },
+    {
+      "file": "fixtures/sample_1_lung_opacity.jpg",
+      "label": 1,
+      "probabilities": [
+        0.178022,
+        0.671213,
+        0.150765
+      ],
+      "prediction": "Lung_Opacity",
+      "prediction_set": [
+        "Lung_Opacity"
+      ],
+      "empty_set_fallback": false,
+      "decision": "positive",
+      "tau_decision": "positive"
+    },
+    {
+      "file": "fixtures/sample_2_viral_pneumonia.jpg",
+      "label": 2,
+      "probabilities": [
+        0.183862,
+        0.16206,
+        0.654078
+      ],
+      "prediction": "Viral_Pneumonia",
+      "prediction_set": [
+        "Viral_Pneumonia"
+      ],
+      "empty_set_fallback": false,
+      "decision": "positive",
+      "tau_decision": "positive"
+    }
+  ]
+}
