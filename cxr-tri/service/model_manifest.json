@@ -1,11 +1,54 @@
 {
-  "schema_version": "service-v1.0",
-  "generated_at": "2026-12-16T12:32:03",
-  "model": "MobileNetV3-Small 学生模型（fold0，蒸馏自 DenseNet121 rep0 五折教师）",
-  "onnx": "student_service.onnx",
-  "onnx_sha256": "0810ac6be0292a8072f7c62511d6dec7d8f7c822345293d938fee5b915f717cf",
-  "onnx_bytes": 6093692,
+  "schema_version": "service-v1.1",
+  "generated_at": "2026-12-16T23:17:10",
+  "model": "DenseNet121 教师集成（rep0 · 5 折，共 5 个成员）",
+  "model_type": "densenet121_teacher_ensemble",
+  "ensemble_size": 5,
+  "models": [
+    {
+      "onnx": "models/teacher_r0_f0.onnx",
+      "sha256": "374c66934dc137d5050116f0d9bae49d1f73e773269aa0b2d941ea79b15816a4",
+      "bytes": 28224272,
+      "rep": 0,
+      "fold": 0
+    },
+    {
+      "onnx": "models/teacher_r0_f1.onnx",
+      "sha256": "81d73f86ed7eaffd051bb166c59a1dfa9ef372bac942c0a1bb6749a566deed54",
+      "bytes": 28224272,
+      "rep": 0,
+      "fold": 1
+    },
+    {
+      "onnx": "models/teacher_r0_f2.onnx",
+      "sha256": "da64290344143bd28f161a00106c3036940afc417faca03654ff0b4c3daab3f6",
+      "bytes": 28224272,
+      "rep": 0,
+      "fold": 2
+    },
+    {
+      "onnx": "models/teacher_r0_f3.onnx",
+      "sha256": "d2112e756593c642410673ad91a49dd04990ffa2c4c579f1e58633d8622f7593",
+      "bytes": 28224272,
+      "rep": 0,
+      "fold": 3
+    },
+    {
+      "onnx": "models/teacher_r0_f4.onnx",
+      "sha256": "ab6c4a3e5f551af3690b3bff7389fc34cbe05868ebc5cc30204225bfc1b317f4",
+      "bytes": 28224272,
+      "rep": 0,
+      "fold": 4
+    }
+  ],
+  "onnx_sha256": "8908af3037618ec89cb4eb247374de6f75333fd539e04527a34b08b25a4cc1aa",
+  "onnx_bytes": 141121360,
   "cam_weights": "cam_weights.npy",
+  "cam_weights_shape": [
+    5,
+    3,
+    1024
+  ],
   "labels": [
     "Normal",
     "Lung_Opacity",
@@ -14,27 +57,33 @@
   "image_size": 160,
   "alpha": 0.1,
   "q": [
-    0.8378834654187415,
-    0.8342319473645614,
-    0.6540778544535284
+    0.9833538028028527,
+    0.981045881231817,
+    0.9775044293954935
   ],
-  "q_source": "Mondrian APS，学生 fold0 在 calib_B（n=262，seed=2026）上校准",
+  "q_source": "Mondrian APS，DenseNet121 教师集成（rep0 · 5 折，共 5 个成员）在 calib_B（n=262，seed=2026）上校准",
   "q_calibration": {
     "split": "calib_A",
     "n": 260,
-    "coverage": 0.9038,
-    "mean_set_size": 1.5692,
-    "frac_empty": 0.0038
+    "coverage": 0.9231,
+    "mean_set_size": 1.2615,
+    "frac_empty": 0.0654
   },
-  "tau": 0.3756360061674774,
+  "tau": 0.5744418472924796,
   "tau_source": "abnormal mass = 1 - P(Normal)，在 calib_A 上取 sensitivity>=0.95 时 specificity 最大的阈值",
   "tau_metrics": {
     "fit_split": "calib_A",
     "fit_sensitivity": 0.9518,
-    "fit_specificity": 0.5319,
+    "fit_specificity": 0.9468,
     "holdout_split": "calib_B",
-    "holdout_sensitivity": 0.9464,
-    "holdout_specificity": 0.5745
+    "holdout_sensitivity": 0.9345,
+    "holdout_specificity": 0.9255
+  },
+  "calib_metrics": {
+    "split": "calib_v2",
+    "n": 522,
+    "accuracy": 0.9349,
+    "mean_top_probability": 0.929
   },
   "samples": [
     {
@@ -60,6 +109,6 @@
     }
   ],
   "expected": "expected.json",
-  "ensemble_variance": "unavailable_single_student",
+  "ensemble_variance": "per-class probability variance across ensemble members",
   "disclaimer": "仅用于科研与教学演示，不构成医学诊断；输出需由有资质的医生复核。"
 }

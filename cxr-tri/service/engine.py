@@ -92,11 +92,25 @@ def _jet(x: np.ndarray) -> np.ndarray:
 def cam_overlay(im: Image.Image, features: np.ndarray, weights: np.ndarray, cls: int) -> str:
     """Gradient-free CAM from the last feature map, returned as a data URL.
 
-    weights[cls] is the linear projection of classifier layer 0 to the class,
-    so this is a cheap linear-CAM approximation of the Student network.
+    For an ensemble, pass a list of feature maps and a list of per-model
+    classifier weights; the linear CAM maps are averaged before normalisation.
     """
-    feat = np.asarray(features, dtype=np.float32)
-    cam = np.tensordot(weights[cls].astype(np.float32), feat, axes=(0, 0))
+    if isinstance(features, (list, tuple)):
+        wlist = list(weights) if isinstance(weights, (list, tuple)) else [weights] * len(features)
+        maps = []
+        for feat, w in zip(features, wlist):
+            maps.append(np.tensordot(
+                np.asarray(w[cls], dtype=np.float32),
+                np.asarray(feat, dtype=np.float32),
+                axes=(0, 0),
+            ))
+        cam = np.mean(maps, axis=0)
+    else:
+        cam = np.tensordot(
+            np.asarray(weights[cls], dtype=np.float32),
+            np.asarray(features, dtype=np.float32),
+            axes=(0, 0),
+        )
     cam = np.maximum(cam, 0.0)
     lo, hi = float(cam.min()), float(cam.max())
     if hi > lo + 1e-8:
@@ -117,7 +131,7 @@ def cam_overlay(im: Image.Image, features: np.ndarray, weights: np.ndarray, cls:
 
 
 class CXRService:
-    """Loads model_manifest.json + ONNX model + CAM weights from service dir."""
+    """Loads model_manifest.json + one or more ONNX models + CAM weights."""
 
     def __init__(self, service_dir: str | Path | None = None, strict_startup: bool = True):
         self.dir = Path(service_dir) if service_dir else Path(__file__).resolve().parent
@@ -131,40 +145,83 @@ class CXRService:
         self.alpha = float(self.manifest.get("alpha", 0.1))
         self.q = np.asarray(self.manifest["q"], dtype=np.float64)
         self.tau = float(self.manifest["tau"])
-        onnx_path = self.dir / self.manifest["onnx"]
-        if not onnx_path.exists():
-            raise FileNotFoundError(f"缺少服务 ONNX 模型 {onnx_path}；请先运行 export_service.py")
-        digest = hashlib.sha256(onnx_path.read_bytes()).hexdigest()
-        expected_sha = self.manifest.get("onnx_sha256")
-        if expected_sha and digest != expected_sha:
-            raise RuntimeError("服务 ONNX 与 model_manifest.json 的 sha256 不一致")
-        self.onnx_sha256 = digest
-        self.session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
-        self.input_name = self.session.get_inputs()[0].name
-        self.output_names = [o.name for o in self.session.get_outputs()]
-        for name in ("logits", "features"):
-            if name not in self.output_names:
-                raise RuntimeError(f"服务 ONNX 缺少输出 {name}: {self.output_names}")
+        model_entries = self.manifest.get("models")
+        if not model_entries:
+            onnx_name = self.manifest.get("onnx")
+            if not onnx_name:
+                raise RuntimeError("model_manifest.json 缺少 onnx/models 配置")
+            model_entries = [{
+                "onnx": onnx_name,
+                "sha256": self.manifest.get("onnx_sha256"),
+            }]
+        self.model_entries = list(model_entries)
+        self.sessions = []
+        digests = []
+        for entry in self.model_entries:
+            onnx_rel = entry.get("onnx")
+            if not onnx_rel:
+                raise RuntimeError("models 条目缺少 onnx 路径")
+            onnx_path = self.dir / onnx_rel
+            if not onnx_path.exists():
+                raise FileNotFoundError(f"缺少服务 ONNX 模型 {onnx_path}；请先运行 export_service.py")
+            digest = hashlib.sha256(onnx_path.read_bytes()).hexdigest()
+            expected_sha = entry.get("sha256")
+            if expected_sha and digest != expected_sha:
+                raise RuntimeError(f"服务 ONNX {onnx_rel} 与 model_manifest.json 的 sha256 不一致")
+            digests.append(digest)
+            session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+            out_names = [o.name for o in session.get_outputs()]
+            for name in ("logits", "features"):
+                if name not in out_names:
+                    raise RuntimeError(f"服务 ONNX {onnx_rel} 缺少输出 {name}: {out_names}")
+            self.sessions.append(session)
+        self.ensemble_size = len(self.sessions)
+        if self.ensemble_size == 1:
+            self.onnx_sha256 = digests[0]
+        else:
+            self.onnx_sha256 = hashlib.sha256("".join(digests).encode("ascii")).hexdigest()
         cam_path = self.dir / self.manifest.get("cam_weights", "cam_weights.npy")
-        self.cam_weights = np.load(cam_path)
+        if not cam_path.exists():
+            raise FileNotFoundError(f"缺少 CAM 权重 {cam_path}；请先运行 export_service.py")
+        cam_all = np.load(cam_path)
+        if cam_all.ndim == 3:
+            if cam_all.shape[0] != self.ensemble_size:
+                raise RuntimeError(
+                    f"CAM 权重数量 {cam_all.shape[0]} 与模型数量 {self.ensemble_size} 不一致"
+                )
+            self.cam_weights = [cam_all[i] for i in range(self.ensemble_size)]
+        else:
+            self.cam_weights = [cam_all] * self.ensemble_size
         self.samples = list(self.manifest.get("samples", []))
         self.startup_selfcheck: dict[str, Any] = {"ok": False, "n": 0}
         if strict_startup:
             self.verify_fixtures()
 
-    def _infer(self, arr: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
+    def _infer(self, arr: np.ndarray) -> tuple[np.ndarray, list[np.ndarray], list[np.ndarray], float]:
         t0 = time.perf_counter()
-        outputs = self.session.run(["logits", "features"], {self.input_name: arr})
+        logit_list = []
+        features = []
+        for session in self.sessions:
+            input_name = session.get_inputs()[0].name
+            outputs = session.run(["logits", "features"], {input_name: arr})
+            logit_list.append(np.asarray(outputs[0], dtype=np.float64)[0])
+            features.append(np.asarray(outputs[1])[0])
         infer_ms = (time.perf_counter() - t0) * 1000.0
-        logits = np.asarray(outputs[0])[0]
-        features = np.asarray(outputs[1])[0]
-        return softmax(logits), features, infer_ms
+        logits = np.mean(logit_list, axis=0)
+        per_model_probs = [softmax(z) for z in logit_list]
+        return softmax(logits), features, per_model_probs, infer_ms
 
     def predict_image(self, im: Image.Image, include_cam: bool = True) -> dict[str, Any]:
         t0 = time.perf_counter()
         arr = preprocess(im)
-        probs, features, infer_ms = self._infer(arr)
+        probs, features, per_model_probs, infer_ms = self._infer(arr)
         pred = int(np.argmax(probs))
+        if self.ensemble_size > 1:
+            ensemble_variance: float | None = float(np.var([pm[pred] for pm in per_model_probs]))
+            ensemble_variance_available = True
+        else:
+            ensemble_variance = None
+            ensemble_variance_available = False
         pset = conformal_set(probs, self.q)
         empty = len(pset) == 0
         if empty:
@@ -204,8 +261,9 @@ class CXRService:
             "alpha": self.alpha,
             "cam_base64": cam_b64,
             "cam_class": self.labels[pred],
-            "ensemble_variance": None,
-            "ensemble_variance_available": False,
+            "ensemble_variance": None if ensemble_variance is None else round(ensemble_variance, 6),
+            "ensemble_variance_available": ensemble_variance_available,
+            "ensemble_size": self.ensemble_size,
             "latency_ms": round(total_ms, 2),
             "inference_ms": round(infer_ms, 2),
             "cam_ms": round(cam_ms, 2),
@@ -213,6 +271,7 @@ class CXRService:
                 "name": self.manifest.get("model"),
                 "onnx_sha256": self.onnx_sha256,
                 "image_size": IMAGE_SIZE,
+                "ensemble_size": self.ensemble_size,
             },
             "disclaimer": DISCLAIMER,
         }
@@ -291,7 +350,12 @@ class CXRService:
             "tau_source": self.manifest.get("tau_source"),
             "tau_metrics": self.manifest.get("tau_metrics"),
             "samples": samples,
-            "ensemble_variance": "unavailable_single_student",
+            "ensemble_size": self.ensemble_size,
+            "ensemble_variance": (
+                "per-class probability variance across ensemble members"
+                if self.ensemble_size > 1 else "unavailable_single_model"
+            ),
+            "ensemble_variance_available": self.ensemble_size > 1,
             "startup_selfcheck": self.startup_selfcheck,
             "max_upload_bytes": MAX_IMAGE_BYTES,
             "disclaimer": DISCLAIMER,

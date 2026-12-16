@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import os
 import subprocess
 import sys
@@ -53,6 +54,23 @@ def _p6_weights_done() -> bool:
     return all((weights / f"formal_r{r}_f{k}.pt").exists() for r in range(reps) for k in range(folds))
 
 
+def _service_assets_done() -> bool:
+    manifest_path = TRI / "service" / "model_manifest.json"
+    if not _exists(manifest_path, TRI / "service" / "expected.json", TRI / "service" / "cam_weights.npy"):
+        return False
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        models = manifest.get("models", [])
+        if not models and not manifest.get("onnx"):
+            return False
+        for entry in models:
+            if not (TRI / "service" / entry["onnx"]).exists():
+                return False
+        return bool(models or (TRI / "service" / manifest["onnx"]).exists())
+    except Exception:
+        return False
+
+
 STEPS = [
     # ---------------- data ----------------
     dict(stage="data", name="prep", script="prep.py", check=lambda: _exists(MAN / "manifest.csv", MAN / "split_summary.json")),
@@ -89,8 +107,8 @@ STEPS = [
     dict(stage="figures", name="ROC/confusion/CAM figures", script="fig_make.py", check=lambda: _exists(EXP / "fig_roc.png", EXP / "fig_confusion.png", EXP / "fig_cam.png")),
     dict(stage="figures", name="Ablation/corruption figures", script="fig_make_extra.py", check=lambda: _exists(EXP / "fig_ablation.png", EXP / "fig_corruption_p8.png", EXP / "figures_extra.json")),
     # ---------------- service assets ----------------
-    dict(stage="service-assets", name="Export service assets", script="export_service.py", args=["--service-dir", "service"],
-         check=lambda: _exists(TRI / "service" / "student_service.onnx", TRI / "service" / "model_manifest.json", TRI / "service" / "expected.json", TRI / "service" / "cam_weights.npy")),
+    dict(stage="service-assets", name="Export service assets", script="export_service.py",
+         check=_service_assets_done),
     # ---------------- tests (always run) ----------------
     dict(stage="test", name="Unit tests", argv=["-m", "unittest", "discover", "-s", "tests", "-v"], always=True),
     dict(stage="smoke", name="HTTP smoke test", argv=["smoke_predict.py"], always=True),

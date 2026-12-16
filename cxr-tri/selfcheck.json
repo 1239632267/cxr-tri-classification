@@ -1,6 +1,6 @@
 {
  "version": "1.1",
- "generated": "2026-12-16 12:43:47",
+ "generated": "2026-12-16 23:21:38",
  "summary": {
   "total": 127,
   "ok": 127,
@@ -51,25 +51,25 @@
    "category": "交付物完整性",
    "name": "文档存在 胸部X线三分类项目_进阶技术方案_v3.8.docx",
    "ok": true,
-   "detail": "912006B"
+   "detail": "912172B"
   },
   {
    "category": "交付物完整性",
    "name": "PDF 存在 胸部X线三分类项目_进阶技术方案_v3.8.pdf",
    "ok": true,
-   "detail": "2644142B"
+   "detail": "2652567B"
   },
   {
    "category": "交付物完整性",
    "name": "文档存在 胸部X线三分类项目_结题报告_v1.4.docx",
    "ok": true,
-   "detail": "864595B"
+   "detail": "864767B"
   },
   {
    "category": "交付物完整性",
    "name": "PDF 存在 胸部X线三分类项目_结题报告_v1.4.pdf",
    "ok": true,
-   "detail": "1225680B"
+   "detail": "1227709B"
   },
   {
    "category": "交付物完整性",

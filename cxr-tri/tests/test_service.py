@@ -62,7 +62,11 @@ class ServiceAPITest(unittest.TestCase):
         self.assertEqual(info["alpha"], 0.1)
         self.assertEqual(len(info["samples"]), 3)
         self.assertAlmostEqual(info["tau"], self.manifest["tau"], places=9)
-        self.assertEqual(info["ensemble_variance"], "unavailable_single_student")
+        self.assertEqual(info["ensemble_size"], self.manifest["ensemble_size"])
+        self.assertEqual(
+            info["ensemble_variance"],
+            "per-class probability variance across ensemble members",
+        )
 
     def test_index_has_frontend(self) -> None:
         r = self.client.get("/")
@@ -175,10 +179,19 @@ class ServiceAPITest(unittest.TestCase):
     def test_model_manifest_and_onnx_integrity(self) -> None:
         import hashlib
 
-        onnx_path = SERVICE_DIR / self.manifest["onnx"]
-        self.assertTrue(onnx_path.exists())
-        digest = hashlib.sha256(onnx_path.read_bytes()).hexdigest()
-        self.assertEqual(digest, self.manifest["onnx_sha256"])
+        models = self.manifest["models"]
+        self.assertEqual(len(models), self.manifest["ensemble_size"])
+        self.assertGreaterEqual(len(models), 1)
+        digests = []
+        for entry in models:
+            onnx_path = SERVICE_DIR / entry["onnx"]
+            self.assertTrue(onnx_path.exists(), onnx_path)
+            digest = hashlib.sha256(onnx_path.read_bytes()).hexdigest()
+            self.assertEqual(digest, entry["sha256"])
+            self.assertEqual(onnx_path.stat().st_size, entry["bytes"])
+            digests.append(digest)
+        combined = hashlib.sha256("".join(digests).encode("ascii")).hexdigest()
+        self.assertEqual(combined, self.manifest["onnx_sha256"])
         self.assertEqual(self.manifest["labels"], LABELS)
         self.assertEqual(len(self.manifest["q"]), 3)
         self.assertIn("calib_B", self.manifest["q_source"])

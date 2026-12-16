@@ -1,6 +1,6 @@
 # 胸部 X 线三分类项目（Normal / Lung_Opacity / Viral_Pneumonia）
 
-基于公开胸部 X 线数据的**研究/教学用**三分类项目：从数据审计、5 折 × 3 重复训练、置信校准与保形预测、鲁棒性与消融实验，到 ONNX 蒸馏学生模型和 FastAPI + 网页前端演示服务，提供可复现流水线与完整文档。
+基于公开胸部 X 线数据的**研究/教学用**三分类项目：从数据审计、5 折 × 3 重复训练、置信校准与保形预测、鲁棒性与消融实验，到 DenseNet121 教师集成的 ONNX 演示服务和 FastAPI + 网页前端，提供可复现流水线与完整文档。
 
 > **重要声明**：本项目不是医疗器械，不用于临床诊断或治疗决策；模型仅在公开的胸部 X 线数据（3,475 张）上训练与验证，尚无外部多中心验证，标签审核也未完成。任何实际应用都必须经过独立伦理、监管、临床与数据安全审查。
 
@@ -11,7 +11,7 @@
 | 正式基线 P6（DenseNet121，5 折 × 3 重复，dev 2,431 张） | 宏平均 AUC 0.9846 ± 0.0046（重复均值 ± 标准差） |
 | 一次性 test 评估（S3，n=520，仅使用一次） | 宏平均 AUC 0.9851，95% CI [0.9771, 0.9919]；准确率 0.9154；宏 F1 0.9173；覆盖率 0.9058 |
 | 保形预测（Mondrian APS，α=0.10，校准集 n=261/261） | 测试覆盖率 0.9058，平均预测集 1.223，空集率 0.0692 |
-| 学生模型（MobileNetV3-Small 蒸馏） | ONNX 约 6.1 MB，CPU 单张推理约 3 ms |
+| 演示服务模型（DenseNet121 教师 5 折集成 ONNX） | 5 个模型合计约 141 MB；CPU 单图 0.10–0.17 s；校准集准确率 0.9349、平均最高概率 0.929（蒸馏学生仍保留在 `distill/` 作为对比） |
 | 消融 P7（多任务） / P8（强增强与正则） | 均未显示显著稳定提升（CI 均含 0）；P8 的 RandAugment 显著提升退化鲁棒性（MRER 2.36→1.69），但牺牲部分干净准确率 |
 
 完整数值、置信区间、局限与未决项见：
@@ -46,14 +46,14 @@
 │   ├── batch_predict.py         # 复用同一 engine 的 CSV 批量推理
 │   ├── smoke_predict.py         # 真实进程 HTTP 冒烟测试
 │   ├── tests/                   # API 与模型一致性单元测试
-│   ├── export_service.py        # 导出学生 ONNX、校准参数、前端样例与 expected.json
+│   ├── export_service.py        # 导出教师集成 ONNX、校准参数、前端样例与 expected.json
 │   └── manifests/
 │       ├── orig_link.csv        # 已核验的原始图像溯源映射（随仓库提交）
 │       └── frozen_v2/           # 由 make data 生成（不提交，包含本机绝对路径）
 └── data/raw/                    # 原始数据（不提交，自行准备或通过环境变量指定）
 ```
 
-`cxr-tri/experiments/`（模型权重、OOF、日志、图表源文件）不纳入 Git，运行 `make all` 会重建；`cxr-tri/service/` 下的小体积部署资产（学生 ONNX、校准参数、样例图）随仓库提交，方便直接启动前端演示。
+`cxr-tri/experiments/`（模型权重、OOF、日志、图表源文件）不纳入 Git，运行 `make all` 会重建；`cxr-tri/service/` 下的部署资产（`models/teacher_r0_f{0..4}.onnx`、校准参数、样例图）随仓库提交，方便直接启动前端演示。
 
 ## 环境与数据准备
 
@@ -132,7 +132,7 @@ make smoke
 | eval | `calib_conformal.py` → `test_eval.py` → `ensemble_eval.py` → `corruption_eval.py` → `arms_same.py` → `lm_sensitivity.py` → `occl_train.py` → `mechanism_probe.py` → `source_strat.py` | `calib_conformal/{artifacts.json,test_eval.json,predictions_test.csv}`、`p9_ensemble/`、`robustness/corruption_p6_3rep.json`、`frozen_v2_results_norm/`、`occl/`、`mechanism/`、`source_strat.json` |
 | extras | `ssl_contrast.py` → `ssl_probe.py`；`distill_onnx.py` → `edl_train.py` → `edl_uq.py` → `distill_finish.py`；`train_r320.py` → `probe_r320.py` → `probe_rebase160.py` | `ssl/`、`distill/`（学生模型 + ONNX + `teacher_probs.npy`）、`edl/`、`r320/` |
 | figures | `fig_make.py` → `fig_make_extra.py` | `experiments/fig_{roc,confusion,cam,ablation,corruption_p8}.png`、`figures*.json` |
-| service-assets | `export_service.py` | `service/{student_service.onnx,cam_weights.npy,model_manifest.json,expected.json,fixtures/}` |
+| service-assets | `export_service.py` | `service/{models/teacher_r0_f*.onnx,cam_weights.npy,model_manifest.json,expected.json,fixtures/}` |
 | test | `python -m unittest discover -s tests -v` | 11 项单元/接口测试通过 |
 | smoke | `smoke_predict.py` | 启动真实 uvicorn 进程，检查 `/health`、页面、`/info`、3 张样例 `/predict`、`/predict_batch` 后退出 |
 
@@ -195,13 +195,13 @@ curl -s -F "file=@cxr-tri/service/fixtures/sample_1_lung_opacity.jpg" \
 ```json
 {
   "prediction": "Lung_Opacity",
-  "probabilities": {"Normal": 0.12, "Lung_Opacity": 0.67, "Viral_Pneumonia": 0.21},
+  "probabilities": {"Normal": 0.010, "Lung_Opacity": 0.981, "Viral_Pneumonia": 0.009},
   "prediction_set": ["Lung_Opacity"],
   "decision": "positive",
   "referral": "none",
-  "abnormal_probability": 0.88,
+  "abnormal_probability": 0.990,
   "tau_decision": "positive",
-  "latency_ms": 9.9
+  "latency_ms": 97.0
 }
 ```
 
@@ -211,7 +211,7 @@ curl -s -F "file=@cxr-tri/service/fixtures/sample_1_lung_opacity.jpg" \
 .venv\Scripts\python.exe cxr-tri/batch_predict.py cxr-tri/service/fixtures --out outputs/batch.csv
 ```
 
-当前模型为 P6 15 模型集成的 MobileNetV3-Small 蒸馏学生（约 6.1 MB），学生概率经温度校准；保形与阈值参数在蒸馏学生输出上重新拟合（见 `service/model_manifest.json`）。该学生模型仅用于演示，准确率低于 DenseNet121 正式基线，且同样不构成医疗器械。
+当前服务默认使用 P6 主模型 rep0 的 DenseNet121 5 折集成（5 个 ONNX，各约 28.2 MB，合计约 141 MB），5 个成员的 logits 取平均后经温度校准；保形 q 与异常阈值 tau 在 calib_v2 上重新拟合（见 `service/model_manifest.json`）。校准集 n=522 准确率 0.9349、平均最高概率 0.929。需要更大集成时可用 `.venv\Scripts\python.exe cxr-tri/export_service.py --reps 0,1,2` 导出 15 模型集成（体积与 CPU 延迟近似线性增加）；蒸馏学生模型仅保留在 `distill/` 作轻量对比，不再作为默认服务模型。该演示服务不构成医疗器械，不用于临床诊断。
 
 ## 测试
 
